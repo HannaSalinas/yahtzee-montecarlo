@@ -1,0 +1,30 @@
+RESULTADOS DE LA SIMULACIÓN
+
+Control: Voraz vs Voraz (10000 partidas)
+  J1 Voraz       gana  49.7% | media  162.5 ± 1.4 | bono sup.  2.4% | Yahtzees/partida 0.603
+  J2 Voraz       gana  49.9% | media  163.2 ± 1.4 | bono sup.  2.7% | Yahtzees/partida 0.603
+  Empates: 47
+
+Voraz vs Aleatoria (10000 partidas)
+  J1 Voraz       gana  99.6% | media  162.7 ± 1.4 | bono sup.  2.5% | Yahtzees/partida 0.599
+  J2 Aleatoria   gana   0.4% | media   46.0 ± 0.4 | bono sup.  0.0% | Yahtzees/partida 0.009
+  Empates: 1
+
+Montecarlo vs Voraz (500 partidas)
+  J1 Montecarlo  gana  71.8% | media  191.1 ± 3.9 | bono sup.  1.6% | Yahtzees/partida 0.338
+  J2 Voraz       gana  28.2% | media  163.9 ± 6.0 | bono sup.  3.6% | Yahtzees/partida 0.594
+  Empates: 0
+
+Montecarlo vs Aleatoria (500 partidas)
+  J1 Montecarlo  gana 100.0% | media  186.6 ± 3.8 | bono sup.  0.6% | Yahtzees/partida 0.280
+  J2 Aleatoria   gana   0.0% | media   45.6 ± 1.6 | bono sup.  0.0% | Yahtzees/partida 0.012
+  Empates: 0
+
+Puntaje promedio por estrategia (todas sus partidas juntas)
+  Aleatoria     46.0 ± 0.3  (n = 10500)
+  Voraz        162.8 ± 0.8  (n = 30500)
+  Montecarlo   188.9 ± 2.7  (n = 1000)
+
+Prueba de uniformidad del dado (60000 lanzamientos)
+  Observados caras 1..6: [10169, 9978, 10134, 10024, 9876, 9819]
+  Chi-cuadrado = 9.57 (crítico 11.07) -> no se rechaza la uniformidad

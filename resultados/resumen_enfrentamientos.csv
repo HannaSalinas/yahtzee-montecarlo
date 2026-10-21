@@ -1,0 +1,9 @@
+enfrentamiento,partidas,empates,posicion,nombre,victorias,prob_victoria,media,desviacion,ic95_media,minimo,maximo,prob_bono_superior,yahtzees_por_partida
+control,10000,47,1,Voraz,4967,0.4967,162.5324,70.2112,1.3761,55,659,0.0237,0.6027
+control,10000,47,2,Voraz,4986,0.4986,163.1522,71.9888,1.411,51,686,0.0269,0.603
+voraz_vs_aleatoria,10000,1,1,Voraz,9963,0.9963,162.6895,71.5929,1.4032,53,772,0.0252,0.599
+voraz_vs_aleatoria,10000,1,2,Aleatoria,36,0.0036,46.0088,18.2558,0.3578,9,140,0.0,0.0093
+montecarlo_vs_voraz,500,0,1,Montecarlo,359,0.718,191.108,44.4596,3.8971,95,460,0.016,0.338
+montecarlo_vs_voraz,500,0,2,Voraz,141,0.282,163.892,68.6415,6.0167,67,524,0.036,0.594
+montecarlo_vs_aleatoria,500,0,1,Montecarlo,500,1.0,186.61,43.8597,3.8445,93,394,0.006,0.28
+montecarlo_vs_aleatoria,500,0,2,Aleatoria,0,0.0,45.648,17.8454,1.5642,16,117,0.0,0.012
