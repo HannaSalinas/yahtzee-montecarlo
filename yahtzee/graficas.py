@@ -3,6 +3,7 @@
 from math import sqrt
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 
 Z_95 = 1.96
 COLORES = ("#2a6f97", "#e07a1f")
@@ -76,4 +77,80 @@ def graficar_medias(estadisticas, ruta):
     eje.bar_label(barras, fmt="%.1f", padding=4)
     eje.set_ylabel("Puntaje promedio por partida")
     eje.set_title("Puntaje promedio por estrategia (IC 95%)")
+    _guardar(figura, ruta)
+
+
+
+def _panel_probabilidad(eje, filas):
+    """Probabilidad de victoria de J1 con su IC 95%, recortado a [0, 1]."""
+    tamanos = [f["partidas"] for f in filas]
+    valores = [f["prob_victoria_j1"] for f in filas]
+    errores = [f["ic95_prob_j1"] for f in filas]
+    recortados = [
+        [min(e, p) for p, e in zip(valores, errores)],
+        [min(e, 1 - p) for p, e in zip(valores, errores)],
+    ]
+    eje.errorbar(
+        tamanos, valores, yerr=recortados, marker="o", capsize=4,
+        color=COLORES[0], label="P(gana J1) ± IC 95%",
+    )
+    eje.axhline(valores[-1], color=COLORES[0], linestyle=":", linewidth=1)
+    eje.set_ylabel("P(gana el jugador 1)")
+
+
+def _panel_medias(eje, filas, estrategias):
+    """Puntaje promedio de cada jugador con su IC 95%."""
+    tamanos = [f["partidas"] for f in filas]
+    for i, estrategia in enumerate(estrategias):
+        medias = [f[f"media_j{i + 1}"] for f in filas]
+        eje.errorbar(
+            tamanos, medias, yerr=[f[f"ic95_media_j{i + 1}"] for f in filas],
+            marker="o", capsize=4, color=COLORES[i],
+            label=f"J{i + 1}: {estrategia.nombre}",
+        )
+        eje.axhline(medias[-1], color=COLORES[i], linestyle=":", linewidth=1)
+    eje.set_ylabel("Puntaje promedio ± IC 95%")
+
+
+def _panel_margen(eje, filas, estrategias):
+    """Margen de error del promedio frente a una curva c/√N.
+
+    La constante c se ajusta con el N más grande; si los puntos siguen la
+    línea punteada, el margen baja en proporción a 1/√N.
+    """
+    tamanos = [f["partidas"] for f in filas]
+    for i, estrategia in enumerate(estrategias):
+        errores = [f[f"ic95_media_j{i + 1}"] for f in filas]
+        constante = errores[-1] * sqrt(tamanos[-1])
+        eje.plot(
+            tamanos, errores, marker="o", color=COLORES[i],
+            label=f"J{i + 1}: {estrategia.nombre}",
+        )
+        eje.plot(
+            tamanos, [constante / sqrt(n) for n in tamanos], linestyle="--",
+            color=COLORES[i], linewidth=1, label=f"J{i + 1}: referencia c/√N",
+        )
+    eje.set_yscale("log")
+    numeros = FuncFormatter(lambda valor, _: f"{valor:g}")
+    eje.yaxis.set_major_formatter(numeros)
+    eje.yaxis.set_minor_formatter(numeros)
+    eje.set_ylabel("Margen de error del promedio (puntos)")
+
+
+def graficar_iteraciones(iteraciones, ruta):
+    """Ley de los grandes números: las estimaciones se estabilizan al crecer N.
+
+    Por fila, un enfrentamiento. Columnas: probabilidad de victoria de J1,
+    puntaje promedio de cada jugador y margen de error del puntaje promedio.
+    """
+    figura, ejes = _nueva_figura(len(iteraciones), 3, 15, 4 * len(iteraciones))
+    for fila_ejes, iteracion in zip(ejes, iteraciones.values()):
+        _panel_probabilidad(fila_ejes[0], iteracion["filas"])
+        _panel_medias(fila_ejes[1], iteracion["filas"], iteracion["estrategias"])
+        _panel_margen(fila_ejes[2], iteracion["filas"], iteracion["estrategias"])
+        for eje in fila_ejes:
+            eje.set_xscale("log")
+            eje.set_xlabel("Partidas simuladas N (escala log)")
+            eje.set_title(iteracion["titulo"])
+            eje.legend(fontsize=8)
     _guardar(figura, ruta)

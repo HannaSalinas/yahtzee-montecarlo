@@ -53,6 +53,40 @@ def resumir(resultados, estrategias):
     }
 
 
+def ic95_proporcion(proporcion, n):
+    """Margen de error al 95% de una proporción estimada con n partidas."""
+    return Z_95 * sqrt(proporcion * (1 - proporcion) / n)
+
+
+def analisis_iteraciones(resultados, estrategias, tamanos):
+    """Estadísticas usando solo las primeras n partidas, para cada n de `tamanos`.
+
+    Con la misma semilla, las primeras n partidas de una corrida larga son
+    exactamente las que daría una corrida de n partidas. Así se ve cómo
+    cambian las estimaciones al crecer N sin repetir la simulación.
+    """
+    filas = []
+    for n in sorted(tamanos):
+        if not 0 < n <= len(resultados):
+            raise ValueError(f"No hay {n} partidas en los resultados")
+        resumen = resumir(resultados[:n], estrategias)
+        uno, dos = resumen["jugadores"]
+        filas.append(
+            {
+                "partidas": n,
+                "prob_victoria_j1": uno["prob_victoria"],
+                "ic95_prob_j1": ic95_proporcion(uno["prob_victoria"], n),
+                "media_j1": uno["media"],
+                "desviacion_j1": uno["desviacion"],
+                "ic95_media_j1": uno["ic95_media"],
+                "media_j2": dos["media"],
+                "desviacion_j2": dos["desviacion"],
+                "ic95_media_j2": dos["ic95_media"],
+            }
+        )
+    return filas
+
+
 def convergencia(resultados, jugador, cortes):
     """Probabilidad de victoria acumulada en cada tamaño de muestra de `cortes`.
 
