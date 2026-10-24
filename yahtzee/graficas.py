@@ -112,6 +112,11 @@ def _panel_medias(eje, filas, estrategias):
     eje.set_ylabel("Puntaje promedio ± IC 95%")
 
 
+def _etiqueta_menor(valor, _):
+    """En escala log, solo rotula las marcas 2 y 5 de cada década."""
+    return f"{valor:g}" if f"{valor:.0e}"[0] in "25" else ""
+
+
 def _panel_margen(eje, filas, estrategias):
     """Margen de error del promedio frente a una curva c/√N.
 
@@ -131,9 +136,8 @@ def _panel_margen(eje, filas, estrategias):
             color=COLORES[i], linewidth=1, label=f"J{i + 1}: referencia c/√N",
         )
     eje.set_yscale("log")
-    numeros = FuncFormatter(lambda valor, _: f"{valor:g}")
-    eje.yaxis.set_major_formatter(numeros)
-    eje.yaxis.set_minor_formatter(numeros)
+    eje.yaxis.set_major_formatter(FuncFormatter(lambda valor, _: f"{valor:g}"))
+    eje.yaxis.set_minor_formatter(FuncFormatter(_etiqueta_menor))
     eje.set_ylabel("Margen de error del promedio (puntos)")
 
 
