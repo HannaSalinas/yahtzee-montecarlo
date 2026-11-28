@@ -1,8 +1,10 @@
 # Yahtzee con el método de Montecarlo
 
-Simulación del Yahtzee clásico entre dos jugadores, escrita en Python. El proyecto responde a la Actividad didáctica 2-M1 (módulo 1) de Simulación en IU Digital de Antioquia: aplicar el método de Montecarlo a un juego de dados, ejecutarlo y analizar los resultados aleatorios que produce.
+Simulación del Yahtzee clásico entre dos jugadores, escrita en Python. Compara tres estrategias automáticas (aleatoria, voraz y Montecarlo) en miles de partidas, y la Montecarlo le gana a la voraz en el 71,8 % de 500 partidas. También muestra con datos la Ley de los Grandes Números.
 
-**Autora:** Hanna Jineth Contreras Salinas
+Proyecto académico individual: Actividad didáctica 2-M1 del curso de Simulación, Institución Universitaria Digital de Antioquia (IU Digital). El objetivo era aplicar el método de Montecarlo a un juego de dados, ejecutarlo y analizar los resultados aleatorios que produce.
+
+**Autora:** Hanna Salinas
 
 ## Qué hace
 
@@ -229,3 +231,7 @@ Los datos están en `resultados/ley_grandes_numeros.csv` y en la última secció
 - Ross, S. M. (2013). *Simulation* (5.ª ed.). Academic Press.
 - Solitaired. (s. f.). *Yahtzee*. https://solitaired.com/yahtzee
 - Taparia, N. (2024, 4 de diciembre). *How to play Yahtzee*. Solitaired. https://solitaired.com/guides/how-to-play-yahtzee
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Hanna Salinas.
